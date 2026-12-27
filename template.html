@@ -235,7 +235,7 @@ const disks = [["/", "System + home folders", R.fs, true]];
 for (const [p, d] of Object.entries(L.data_disks)) disks.push([p, "User data folders", d.fs, d.mounted]);
 for (const [p, d] of Object.entries(L.shared_disk)) disks.push([p, "Shared caches + conda", d.fs, d.mounted]);
 const NET = L.network_disks || {};
-for (const [p, d] of Object.entries(NET)) disks.push([p, "Network storage (10G NFS)", d.fs, d.mounted]);
+for (const [p, d] of Object.entries(NET)) disks.push([p, "Network storage", d.fs, d.mounted]);
 const LINK_ICON = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`;
 html += `<div class="cards">` + disks.map(([p, role, fs, mounted]) => {
   let body = `<div class="pct crit">not mounted</div>`;
